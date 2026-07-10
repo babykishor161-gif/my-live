@@ -1,0 +1,17 @@
+name: 24/7 Free Live Stream
+
+on:
+push:
+branches: [ main ]
+
+jobs:
+stream:
+runs-on: ubuntu-latest
+steps:
+- name: Install FFmpeg
+run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+- name: Start Live Stream
+  run: |
+    VIDEO_URL="[https://storage.googleapis.com/s4a-prod-user-content-in/b0eb03ee-c316-43f1-bdfc-716b9b39cc52/68770cb3-6901-4475-ad92-06bde95d5272.mp4](https://storage.googleapis.com/s4a-prod-user-content-in/b0eb03ee-c316-43f1-bdfc-716b9b39cc52/68770cb3-6901-4475-ad92-06bde95d5272.mp4)"
+    ffmpeg -re -stream_loop -1 -i "$VIDEO_URL" -c:v libx264 -preset veryfast -b:v 2500
